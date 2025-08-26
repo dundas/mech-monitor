@@ -1,0 +1,36 @@
+[Unit]
+Description=Mech Monitor Service
+After=network.target mongodb.service
+Wants=network-online.target
+Documentation=https://github.com/your-org/mech-monitor
+
+[Service]
+Type=forking
+User=nodejs
+Group=nodejs
+WorkingDirectory=/opt/mech-monitor
+Environment="NODE_ENV=production"
+Environment="PATH=/usr/bin:/usr/local/bin"
+
+# PM2 commands
+ExecStart=/usr/local/bin/pm2 start ecosystem.config.js
+ExecReload=/usr/local/bin/pm2 reload ecosystem.config.js
+ExecStop=/usr/local/bin/pm2 stop ecosystem.config.js
+
+# Restart configuration
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=mech-monitor
+
+# Resource limits
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

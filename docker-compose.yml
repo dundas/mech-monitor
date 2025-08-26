@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  mech-monitor:
+    build: .
+    image: mech-monitor:latest
+    container_name: mech-monitor
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=${MONGODB_URI}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+      # Service tokens
+      - TOKEN_MECH_LLMS=${TOKEN_MECH_LLMS}
+      - TOKEN_MECH_INDEXER=${TOKEN_MECH_INDEXER}
+      - TOKEN_MECH_SEQUENCES=${TOKEN_MECH_SEQUENCES}
+      - TOKEN_MECH_READER=${TOKEN_MECH_READER}
+      - TOKEN_MECH_STORAGE=${TOKEN_MECH_STORAGE}
+      - TOKEN_MECH_QUEUE=${TOKEN_MECH_QUEUE}
+      - TOKEN_MECH_EVOLVE=${TOKEN_MECH_EVOLVE}
+    volumes:
+      - ./logs:/app/logs
+      - ./data:/app/data
+    networks:
+      - monitor-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 1G
+        reservations:
+          cpus: '0.5'
+          memory: 256M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  monitor-network:
+    driver: bridge

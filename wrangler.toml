@@ -1,0 +1,68 @@
+name = "mech-monitor"
+main = "src/workers/monitor.ts"
+compatibility_date = "2024-01-01"
+workers_dev = true
+
+[vars]
+ENVIRONMENT = "development"
+
+[[kv_namespaces]]
+binding = "HEARTBEAT_CACHE"
+id = "heartbeat_cache_dev"
+preview_id = "heartbeat_cache_preview"
+
+[[kv_namespaces]]
+binding = "STATUS_CACHE"
+id = "status_cache_dev"
+preview_id = "status_cache_preview"
+
+[[kv_namespaces]]
+binding = "TOKEN_STORE"
+id = "token_store_dev"
+preview_id = "token_store_preview"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mech-monitor-local"
+database_id = "local-db"
+
+[triggers]
+crons = [
+  "*/30 * * * * *",  # Every 30 seconds for heartbeat timeout check
+  "*/3 * * * *"      # Every 3 minutes for active health checks
+]
+
+[env.staging]
+name = "mech-monitor-staging"
+vars = { ENVIRONMENT = "staging" }
+
+[[env.staging.kv_namespaces]]
+binding = "HEARTBEAT_CACHE"
+id = "heartbeat_cache_staging"
+
+[[env.staging.kv_namespaces]]
+binding = "STATUS_CACHE"
+id = "status_cache_staging"
+
+[[env.staging.kv_namespaces]]
+binding = "TOKEN_STORE"
+id = "token_store_staging"
+
+[env.production]
+name = "mech-monitor"
+vars = { ENVIRONMENT = "production" }
+routes = [
+  { pattern = "monitor.mech.is", custom_domain = true }
+]
+
+[[env.production.kv_namespaces]]
+binding = "HEARTBEAT_CACHE"
+id = "heartbeat_cache_prod"
+
+[[env.production.kv_namespaces]]
+binding = "STATUS_CACHE"
+id = "status_cache_prod"
+
+[[env.production.kv_namespaces]]
+binding = "TOKEN_STORE"
+id = "token_store_prod"

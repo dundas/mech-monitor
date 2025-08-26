@@ -1,0 +1,27 @@
+{
+  "name": "@mech/heartbeat-sdk",
+  "version": "1.0.0",
+  "description": "Lightweight heartbeat SDK for PM2-managed services reporting to Supabase",
+  "main": "index-edge.js",
+  "bin": {
+    "mech-heartbeat": "./index-edge.js"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node test.js"
+  },
+  "keywords": [
+    "heartbeat",
+    "monitoring",
+    "pm2",
+    "supabase",
+    "health-check"
+  ],
+  "author": "Mech AI",
+  "license": "MIT",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
